@@ -1,4 +1,4 @@
-using Cysharp.Threading.Tasks;
+Ôªøusing Cysharp.Threading.Tasks;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -29,7 +29,7 @@ public class EnemyManager : SingletonMonoBehaviour<EnemyManager>
             var cardData = DataSetManager.GetCardSprite(cardTypes[i]);
             if (cardData == null)
             {
-                Debug.LogError($"CardSpriteÇ™Ç†ÇËÇ‹ÇπÇÒ");
+                Debug.LogError($"CardSprite„Åå„ÅÇ„Çä„Åæ„Åõ„Çì");
             }
             _cardDecks[i].CardSprite = cardData.CardSprite;
             _cardObjects[i] = Instantiate(_cardObject, _cardParent);

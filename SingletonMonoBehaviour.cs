@@ -1,4 +1,4 @@
-using System;
+ï»¿using System;
 using UnityEngine;
 
 public abstract class SingletonMonoBehaviour<T> : MonoBehaviour where T : MonoBehaviour
@@ -15,7 +15,7 @@ public abstract class SingletonMonoBehaviour<T> : MonoBehaviour where T : MonoBe
                 instance = (T)FindObjectOfType(t);
                 if (instance == null)
                 {
-                    Debug.LogError(t + " ‚ğƒAƒ^ƒbƒ`‚µ‚Ä‚¢‚éGameObject‚Í‚ ‚è‚Ü‚¹‚ñ");
+                    Debug.LogError(t + " ã‚’ã‚¢ã‚¿ãƒƒãƒã—ã¦ã„ã‚‹GameObjectã¯ã‚ã‚Šã¾ã›ã‚“");
                 }
             }
 
@@ -25,24 +25,24 @@ public abstract class SingletonMonoBehaviour<T> : MonoBehaviour where T : MonoBe
 
     virtual protected void Awake()
     {
-        // ‘¼‚ÌƒQ[ƒ€ƒIƒuƒWƒFƒNƒg‚ÉƒAƒ^ƒbƒ`‚³‚ê‚Ä‚¢‚é‚©’²‚×‚é
-        // ƒAƒ^ƒbƒ`‚³‚ê‚Ä‚¢‚éê‡‚Í”jŠü‚·‚éB
+        // ä»–ã®ã‚²ãƒ¼ãƒ ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã«ã‚¢ã‚¿ãƒƒãƒã•ã‚Œã¦ã„ã‚‹ã‹èª¿ã¹ã‚‹
+        // ã‚¢ã‚¿ãƒƒãƒã•ã‚Œã¦ã„ã‚‹å ´åˆã¯ç ´æ£„ã™ã‚‹ã€‚
         CheckInstance();
     }
     protected bool CheckInstance()
     {
-        //ƒCƒ“ƒXƒ^ƒ“ƒX‚ªnull‚È‚ç©g‚ğ“o˜^
+        //ã‚¤ãƒ³ã‚¹ã‚¿ãƒ³ã‚¹ãŒnullãªã‚‰è‡ªèº«ã‚’ç™»éŒ²
         if (instance == null)
         {
             instance = this as T;
             return true;
         }
-        //ƒCƒ“ƒXƒ^ƒ“ƒX‚ª©•ª‚È‚çtrue
+        //ã‚¤ãƒ³ã‚¹ã‚¿ãƒ³ã‚¹ãŒè‡ªåˆ†ãªã‚‰true
         else if (Instance == this)
         {
             return true;
         }
-        //ã‹L‚Ìif•¶‚Éˆø‚Á‚©‚©‚ç‚È‚©‚Á‚½‚ç©g‚ğíœ
+        //ä¸Šè¨˜ã®ifæ–‡ã«å¼•ã£ã‹ã‹ã‚‰ãªã‹ã£ãŸã‚‰è‡ªèº«ã‚’å‰Šé™¤
         Destroy(this);
         return false;
     }

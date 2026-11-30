@@ -1,4 +1,4 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using Cysharp.Threading.Tasks;
@@ -49,7 +49,7 @@ public class GameController : SingletonMonoBehaviour<GameController>
             _isPlayerEmperor = false;
         }
         _teamSelectObject.SetActive(false);
-        _blockText.text = "Player1‚Ìƒ^[ƒ“";
+        _blockText.text = "Player1ã®ã‚¿ãƒ¼ãƒ³";
         await SelectTurn(true);
     }
 
@@ -73,13 +73,13 @@ public class GameController : SingletonMonoBehaviour<GameController>
         await UniTask.WaitForSeconds(1);
 
         if (isPlayerSelect == true) 
-        {//ƒvƒŒƒCƒ„[‚ª‘I‚ÑI‚í‚Á‚½Ÿ‚Í“G‚Ìƒ^[ƒ“
+        {//ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ãŒé¸ã³çµ‚ã‚ã£ãŸæ¬¡ã¯æ•µã®ã‚¿ãƒ¼ãƒ³
             _playerSelect = cardType;
-            _blockText.text = "Player2‚Ìƒ^[ƒ“";
+            _blockText.text = "Player2ã®ã‚¿ãƒ¼ãƒ³";
             await SelectTurn(false);
         }
         else
-        {//“G‚ª‘I‚ÑI‚í‚Á‚½‚çƒoƒgƒ‹
+        {//æ•µãŒé¸ã³çµ‚ã‚ã£ãŸã‚‰ãƒãƒˆãƒ«
             _enemySelect = cardType;
             await Battle();
         }
@@ -88,7 +88,7 @@ public class GameController : SingletonMonoBehaviour<GameController>
     private async UniTask Battle()
     {
         _battleCount++;
-        _blockText.text = "Ÿ•‰!!";
+        _blockText.text = "å‹è² !!";
         _blockPanel.alpha = 1;
 
         await UniTask.WaitUntil(() => Input.GetMouseButtonDown(0));
@@ -104,8 +104,8 @@ public class GameController : SingletonMonoBehaviour<GameController>
 
         await UniTask.WaitForSeconds(1);
 
-        _playerWinText.text = $"Player1FPoint {_playerWin}";
-        _enemyWinText.text  = $"Player2FPoint {_enemyWin}";
+        _playerWinText.text = $"Player1ï¼šPoint {_playerWin}";
+        _enemyWinText.text  = $"Player2ï¼šPoint {_enemyWin}";
 
         await UniTask.WaitUntil(() => Input.GetMouseButtonDown(0));
 
@@ -127,51 +127,51 @@ public class GameController : SingletonMonoBehaviour<GameController>
             return;
         }
 
-        _blockText.text = "Player1‚Ìƒ^[ƒ“";
+        _blockText.text = "Player1ã®ã‚¿ãƒ¼ãƒ³";
         await SelectTurn(true);
     }
 
     private bool CheckBattleResult()
     {
         if(_playerSelect == CardType.Emperor)
-        {//ƒvƒŒƒCƒ„[‚ÌƒJ[ƒh‚ªc’é‚Ì
+        {//ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã®ã‚«ãƒ¼ãƒ‰ãŒçš‡å¸ã®æ™‚
             if(_enemySelect == CardType.Citizen)
-            {//“G‚ªs–¯
+            {//æ•µãŒå¸‚æ°‘
                 _playerWin++;
                 return true;
             }
             else if(_enemySelect == CardType.Slave)
-            {//“G‚ª“z—ê
+            {//æ•µãŒå¥´éš·
                 _enemyWin += 5;
                 return true;
             }
         }
         else if(_playerSelect == CardType.Citizen)
-        {//ƒvƒŒƒCƒ„[‚ÌƒJ[ƒh‚ªs–¯‚Ì
+        {//ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã®ã‚«ãƒ¼ãƒ‰ãŒå¸‚æ°‘ã®æ™‚
             if(_enemySelect == CardType.Emperor)
-            {//“G‚ªc’é
+            {//æ•µãŒçš‡å¸
                 _enemyWin++;
                 return true;
             }
             else if (_enemySelect == CardType.Citizen)
-            {//“G‚ªs–¯
+            {//æ•µãŒå¸‚æ°‘
                 return false;
             }
             else if (_enemySelect == CardType.Slave)
-            {//“G‚ª“z—ê
+            {//æ•µãŒå¥´éš·
                 _playerWin++;
                 return true;
             }
         }
         else if(_playerSelect == CardType.Slave)
-        {//ƒvƒŒƒCƒ„[‚ÌƒJ[ƒh‚ª“z—ê‚Ì
+        {//ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã®ã‚«ãƒ¼ãƒ‰ãŒå¥´éš·ã®æ™‚
             if (_enemySelect == CardType.Emperor)
-            {//“G‚ªc’é
+            {//æ•µãŒçš‡å¸
                 _playerWin += 5;
                 return true;
             }
             else if (_enemySelect == CardType.Citizen)
-            {//“G‚ªs–¯
+            {//æ•µãŒå¸‚æ°‘
                 _enemyWin++;
                 return true;
             }
@@ -189,15 +189,15 @@ public class GameController : SingletonMonoBehaviour<GameController>
         _blockPanel.alpha = 1;
         if (_playerWin > _enemyWin) 
         {
-            _blockText.text = "ŸÒ@Player 1";
+            _blockText.text = "å‹è€…ã€€Player 1";
         }
         else if(_playerWin < _enemyWin)
         {
-            _blockText.text = "ŸÒ@Player 2";
+            _blockText.text = "å‹è€…ã€€Player 2";
         }
         else 
         {
-            _blockText.text = "ƒhƒ[";
+            _blockText.text = "ãƒ‰ãƒ­ãƒ¼";
         }
     }
 }

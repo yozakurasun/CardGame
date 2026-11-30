@@ -1,4 +1,4 @@
-using System.Collections;
+Ôªøusing System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
@@ -22,7 +22,7 @@ public class DataSetManager : SingletonMonoBehaviour<DataSetManager>
         var data = cardDatas.FirstOrDefault(x => x.CardType == cardType);
         if(data == null)
         {
-            Debug.LogError("_cardDataInfoÇ™Ç†ÇËÇ‹ÇπÇÒ");
+            Debug.LogError("_cardDataInfo„Åå„ÅÇ„Çä„Åæ„Åõ„Çì");
         }
         return data;
     }
