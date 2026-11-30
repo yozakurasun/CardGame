@@ -10,7 +10,6 @@
 | 担当 | 個人制作（すべて本人） |
 
 - プレイ動画：https://youtu.be/_Dlq-62YCcs
-- ブラウザでプレイ：https://yozakurasun.github.io/
 
 ## ファイル構成
 
